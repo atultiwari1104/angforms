@@ -1,0 +1,155 @@
+<!-- 
+ <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <input formControlName="username" placeholder="Username" /><br><br>
+  <input type="password" formControlName="password" placeholder="Password" /><br><br>
+     
+  <input formControlName="email" placeholder="Email" /><br><br>
+  <input type="number" formControlName="age" placeholder="Age" /><br><br>
+  <br><br>
+  <button type="submit">Submit</button>
+</form>
+
+
+
+
+<div If="submittedData" style="margin-top:30px; padding:20px; border:1px solid #ccc; text-align:left; background:#f9f9f9;">
+    <h3>Submitted User Data:</h3>
+    <p><strong>Username:</strong> {{ submittedData.username }}</p>
+    <p><strong>Password:</strong> {{ submittedData.password }}</p>
+    <p><strong>Email:</strong> {{ submittedData.email }}</p>
+    <p><strong>Age:</strong> {{ submittedData.age }}</p>
+
+    <h4>JSON Format:</h4>
+    <pre>{{ submittedData | json }}</pre>
+  </div>
+
+
+
+
+<h3>Submitted Users</h3>
+
+
+ 
+
+
+<table mat-table [dataSource]="users" class="mat-elevation-z1" style="width:100%; border:1px solid #ccc;">
+
+  <ng-container matColumnDef="username">
+    <th mat-header-cell *matHeaderCellDef>Username</th>
+    <td mat-cell *matCellDef="let element">{{element.username}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="password">
+    <th mat-header-cell *matHeaderCellDef>Password</th>
+    <td mat-cell *matCellDef="let element">{{element.password}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef>Email</th>
+    <td mat-cell *matCellDef="let element">{{element.email}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="age">
+    <th mat-header-cell *matHeaderCellDef>Age</th>
+    <td mat-cell *matCellDef="let element">{{element.age}}</td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table>
+ -->
+
+
+ <!--  -->
+
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+ 
+  <div>
+    <label>Username:</label>
+    <input type="text" formControlName="username">
+    <div *ngIf="f['username'].touched && f['username'].invalid">
+      <small *ngIf="f['username'].errors?.['required']">Username is required.</small>
+      <small *ngIf="f['username'].errors?.['minlength']">At least 3 characters required.</small>
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div>
+    <label>Password:</label>
+    <input type="password" formControlName="password">
+    <div *ngIf="f['password'].touched && f['password'].invalid">
+      <small *ngIf="f['password'].errors?.['required']">Password is required.</small>
+      <small *ngIf="f['password'].errors?.['minlength']">At least 6 characters required.</small>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div>
+    <label>Email:</label>
+    <input type="email" formControlName="email">
+    <div *ngIf="f['email'].touched && f['email'].invalid">
+      <small *ngIf="f['email'].errors?.['required']">Email is required.</small>
+      <small *ngIf="f['email'].errors?.['email']">Enter a valid email.</small>
+    </div>
+  </div>
+
+  <!-- Age -->
+  <div>
+    <label>Age:</label>
+    <input type="number" formControlName="age">
+    <div *ngIf="f['age'].touched && f['age'].invalid">
+      <small *ngIf="f['age'].errors?.['required']">Age is required.</small>
+      <small *ngIf="f['age'].errors?.['min']">Minimum age is 18.</small>
+      <small *ngIf="f['age'].errors?.['max']">Maximum age is 100.</small>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <button type="submit">Submit</button>
+</form>
+
+<hr>
+
+
+
+<h1>jsosn formate </h1>
+<div If="submittedData" style="margin-top:30px; padding:20px; border:1px solid #ccc; text-align:left; background:#f9f9f9;">
+    <h3>Submitted User Data:</h3>
+    <p><strong>Username:</strong> {{ submittedData.username }}</p>
+    <p><strong>Password:</strong> {{ submittedData.password }}</p>
+    <p><strong>Email:</strong> {{ submittedData.email }}</p>
+    <p><strong>Age:</strong> {{ submittedData.age }}</p>
+
+    <h4>JSON Format:</h4>
+    <pre>{{ submittedData | json }}</pre>
+  </div>
+
+<!-- Display Table -->
+<table mat-table [dataSource]="users" class="mat-elevation-z8">
+  <ng-container matColumnDef="username">
+    <th mat-header-cell *matHeaderCellDef> Username </th>
+    <td mat-cell *matCellDef="let element"> {{element.username}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="password">
+    <th mat-header-cell *matHeaderCellDef> Password </th>
+    <td mat-cell *matCellDef="let element"> {{element.password}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef> Email </th>
+    <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="age">
+    <th mat-header-cell *matHeaderCellDef> Age </th>
+    <td mat-cell *matCellDef="let element"> {{element.age}} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+
+
